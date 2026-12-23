@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var s=JSON.parse(localStorage.getItem("settings")||"{}"),d=document.documentElement,th=s.theme||"auto";d.lang=s.lang==="en"?"en":"ar";d.dir=d.lang==="ar"?"rtl":"ltr";d.dataset.theme=th==="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):th;d.dataset.size=s.size||"m";d.dataset.anim=s.anim||"on"}catch(e){}</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#fdeaee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"><title>Pretty Crafts</title></head><body data-foot>
+<main class="wrap">
+ <section class="pg-head"><span class="pg-ic" id="fbic"></span><h1 id="fbt"></h1><p id="fbs"></p></section>
+ <div class="fb-chips" id="fbc"></div>
+ <div class="gal" id="fbg"></div>
+</main>
+<script src="/shop.js"></script>
+<script>
+let FB=[],FF='all';
+document.title=t('fb_title')+' – Pretty Crafts';
+$('fbic').innerHTML=ic('photo',30);$('fbt').textContent=t('fb_title');$('fbs').textContent=t('fb_sub');
+const hasT=(x,ty)=>(x.media||[]).some(m=>m.type===ty);
+const fbm=id=>(FB.find(x=>x.id===id)||{}).media||[];
+function fbCard(x,i){
+ const m=x.media,n=Math.min(m.length,4);
+ return `<article class="fb-card" style="--d:${(i%3)*.08}s"><div class="fbgl n${n}">${m.slice(0,4).map((f,k)=>`<button class="gc" onclick="lbOpen(fbm('${x.id}'),${k})" aria-label="${t('fb_open')}">${f.type==='video'?`<video src="${esc(f.url)}#t=0.1" muted playsinline preload="metadata"></video><span class="fb-play"><i>${ic('play',24)}</i></span>`:`<img src="${esc(f.url)}" alt="" loading="lazy">`}${k===3&&m.length>4?`<span class="more">+${m.length-4}</span>`:''}</button>`).join('')}</div></article>`}
+function draw(){
+ const n={all:FB.length,img:FB.filter(x=>hasT(x,'image')).length,vid:FB.filter(x=>hasT(x,'video')).length};
+ $('fbc').innerHTML=FB.length?[['all',t('fb_all')],['img',t('fb_img')],['vid',t('fb_vid')]].filter(([k])=>k==='all'||n[k]).map(([k,l])=>`<button class="${FF===k?'on':''}" onclick="FF='${k}';draw()">${l} <small>${n[k]}</small></button>`).join(''):'';
+ const l=FB.filter(x=>FF==='all'||hasT(x,FF==='img'?'image':'video'));
+ $('fbg').innerHTML=l.length?l.map(fbCard).join(''):'';
+ if(!FB.length)$('fbg').outerHTML=`<div class="glass-card" id="fbg"><div class="big">${ic('photo',64)}</div><p>${t('fb_none')}</p></div>`;
+ observeCards()}
+ready.then(async()=>{FB=await fetch('/api/feedback').then(r=>r.json()).catch(()=>[]);if(!Array.isArray(FB))FB=[];FB=FB.filter(x=>(x.media||[]).length);draw()});
+</script><script src="/crop.js"></script><script src="/upload.js"></script></body></html>

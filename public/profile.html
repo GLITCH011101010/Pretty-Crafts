@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var s=JSON.parse(localStorage.getItem("settings")||"{}"),d=document.documentElement,th=s.theme||"auto";d.lang=s.lang==="en"?"en":"ar";d.dir=d.lang==="ar"?"rtl":"ltr";d.dataset.theme=th==="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):th;d.dataset.size=s.size||"m";d.dataset.anim=s.anim||"on"}catch(e){}</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#fdeaee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"><title>Pretty Crafts</title></head><body class="pfpage">
+<nav class="wrap top"><a href="/" id="backl">← Pretty Crafts</a></nav>
+<main class="wrap pfw"><div id="pf"></div><input type="file" id="avf" accept="image/jpeg,image/png,image/webp,image/gif" hidden></main>
+<script src="/shop.js"></script>
+<script>
+$('backl').textContent=t('back_all');document.title=t('acct')+' – Pretty Crafts';
+const STEPS=['review','confirmed','preparing','ready','shipping','delivered'];
+let DATA=null,FILTER='all';const OPEN=new Set();
+const inFilter=o=>FILTER==='all'||(FILTER==='progress'?['confirmed','preparing','ready','shipping'].includes(o.status):o.status===FILTER);
+function bar(o){if(o.status==='cancelled')return `<div class="pbar cx"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;const idx=STEPS.indexOf(o.status);return `<div class="pbar">${STEPS.map((s,i)=>`<i class="${i<=idx?'on':''}"></i>`).join('')}</div>`}
+function tl(o){
+ if(o.status==='cancelled')return `<p class="err">${t('pf_canc')}</p>`;
+ const idx=STEPS.indexOf(o.status),at=s=>{const h=(o.history||[]).filter(x=>x.status===s).pop();return h?fdate(h.at):''};
+ return `<ol class="tl">${STEPS.map((s,i)=>`<li class="${i<idx||o.status==='delivered'?'done':i===idx?'cur':''}"><b>${t('st_'+s)}</b>${at(s)?`<small>${at(s)}</small>`:''}</li>`).join('')}</ol>`}
+function orders(){const list=DATA.orders.filter(inFilter);
+ return list.length?list.map(o=>`<details class="oc" data-id="${esc(o.id)}" ${OPEN.has(o.id)?'open':''}><summary><div class="oh"><div><b>${esc(o.id)}</b><small>${fdate(o.date)}</small></div><div class="or2"><span class="bdg s-${o.status}">${t('st_'+o.status)}</span><b class="ot">${money(o.total)}</b></div></div>${bar(o)}</summary>
+ <div class="ob"><h4>${t('pf_items')}</h4><div class="oi">${o.items.map(i=>`<div><span><bdi>${esc(i.name)}</bdi> × ${i.qty}</span><b>${money(i.price*i.qty)}</b></div>`).join('')}${o.ship?`<div><span>${t('ship')}</span><b>${money(o.ship)}</b></div>`:''}<div class="tot"><span>${t('total')}</span><b>${money(o.total)}</b></div></div>${tl(o)}</div></details>`).join(''):`<div class="empty">${t('pf_no')}</div>`}
+function render(){
+ const s=DATA.stats,u=USER,prov=t('prov_'+u.provider),contact=u.email?`<span class="chip" dir="ltr">${esc(u.email)}</span>`:'';
+ const sc=[['pf_orders',s.total,'receipt'],['pf_review',s.review,'clock'],['pf_prog',s.progress,'box'],['pf_deliv',s.delivered,'check'],['pf_paid',money(s.paid),'wallet']];
+ const flt=[['all',t('pf_all')],['review',t('st_review')],['progress',t('pf_prog')],['delivered',t('st_delivered')],['cancelled',t('st_cancelled')]];
+ $('pf').innerHTML=`<section class="pf-hero"><div class="pf-cover"></div><div class="pf-id"><div class="avw"><div class="av lg">${u.picture?`<img src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer">`:esc((u.name||'?').charAt(0).toUpperCase())}</div><button class="av-btn" onclick="$('avf').click()" title="${t('av_change')}" aria-label="${t('av_change')}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+ <div class="pf-name"><h1>${esc(u.name)}</h1><div class="chips"><span class="chip" dir="ltr"><b>ID</b> ${esc(u.code||'')}</span><span class="chip">${prov}</span>${contact}${u.since?`<span class="chip">${t('pf_since')} ${new Date(u.since).toLocaleDateString(RT?'ar-EG':'en-GB',{month:'long',year:'numeric'})}</span>`:''}</div></div>
+ <div class="pf-act"><a class="btn ghost" href="/">${t('pf_shop')}</a><button class="ghost" onclick="logout()">${ic('out',17)}<span>${t('logout')}</span></button></div></div></section>
+ <section class="stats">${sc.map(([k,v,i],n)=>`<div class="sc" style="--n:${n}"><span class="sci">${ic(i,22)}</span><b>${v}</b><span>${t(k)}</span></div>`).join('')}</section>
+ <section><h2 class="pt2">${t('pf_my')}</h2><div class="chips flt">${flt.map(([k,l])=>`<button class="${FILTER===k?'on':''}" onclick="FILTER='${k}';render()">${l}</button>`).join('')}</div><div id="ol">${orders()}</div></section>`;
+ document.querySelectorAll('.oc').forEach(d=>d.addEventListener('toggle',()=>d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id)))}
+$('avf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>5e6||!/^image\/(jpeg|png|webp|gif)$/.test(f.type))return alert(t('av_bad'));
+ const fd=new FormData();fd.append('avatar',f);
+ try{const r=await fetch('/api/me/avatar',{method:'POST',body:fd});if(!r.ok)throw 0;
+  USER=DATA.user=(await r.json()).user;render();updAcct()}catch{alert(t('av_fail'))}};
+async function load(){
+ await ready;
+ if(!USER){$('pf').innerHTML=`<div class="empty"><p>${t('pf_login')}</p><button onclick="openLogin()">${t('signin')}</button></div>`;return}
+ DATA=await (await fetch('/api/my/orders')).json();USER=DATA.user;render()}
+load();setInterval(()=>{if(USER&&!document.hidden)load()},30000);
+</script><script src="/crop.js"></script><script src="/upload.js"></script></body></html>
