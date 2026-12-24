@@ -151,16 +151,17 @@ app.post('/api/orders',needUser,limit(6,36e5,q=>q.user.id),up('receipts').single
  if(email&&!MAIL.test(email))return fail('الإيميل غير صحيح');
  if(!gov||addr.length<8)return fail('اكتب المحافظة والعنوان بالتفصيل');
  if(!['instapay','vodafone'].includes(b.method))return fail('اختر طريقة الدفع');
+ if(!q.file)return fail('ارفع الاسكرين شوت عشان نأكد الطلب');
  const ship=+(E.SHIPPING_FEE||0),total=items.reduce((a,i)=>a+i.price*i.qty,0)+ship;
  const orders=rd('orders.json',[]);
- const now=new Date().toISOString(),o={id:'ORD-'+(orders.reduce((m,x)=>Math.max(m,+String(x.id).slice(4)||0),1000)+1),date:now,userId:q.user.id,account:`${q.user.name} (${q.user.provider})`,lang:b.lang==='en'?'en':'ar',status:'review',history:[{status:'review',at:now}],items,ship,total,name,phone,email,governorate:gov,address:addr,notes:cl(b.notes,1000),method:b.method,receipt:''};
+ const now=new Date().toISOString(),o={id:'ORD-'+(orders.reduce((m,x)=>Math.max(m,+String(x.id).slice(4)||0),1000)+1),date:now,userId:q.user.id,account:`${q.user.name} (${q.user.provider})`,lang:b.lang==='en'?'en':'ar',status:'review',history:[{status:'review',at:now}],items,ship,total,name,phone,email,governorate:gov,address:addr,notes:cl(b.notes,1000),method:b.method,receipt:q.file.filename};
  orders.unshift(o);wr('orders.json',orders);logUser(q.user.id,`حجز جديد ${o.id} (${o.total} ج)`);
  const mname=o.method==='instapay'?'إنستاباي':'فودافون كاش';
  const rows=[['رقم الحجز',o.id],['المنتجات',items.map(i=>`${i.name} × ${i.qty} = ${i.price*i.qty} ج`).join('\n')],['الشحن',o.ship+' ج'],['الإجمالي',o.total+' ج'],['طريقة الدفع',mname],['الاسم',o.name],['الموبايل',o.phone],['الإيميل',o.email],['المحافظة',o.governorate],['العنوان',o.address],['ملاحظات/تخصيص',o.notes||'—']];
  const table=`<table style="border-collapse:collapse;font-family:Tahoma,sans-serif" dir="rtl">${rows.map(([k,v])=>`<tr><td style="padding:6px 12px;border:1px solid #ddd;background:#faf3f4"><b>${k}</b></td><td style="padding:6px 12px;border:1px solid #ddd">${esc(v).replace(/\n/g,'<br>')}</td></tr>`).join('')}</table>`;
  const from=fromAddr();
- send({from,to:E.OWNER_EMAIL||E.SMTP_USER,replyTo:email||undefined,subject:`حجز جديد ${o.id} – ${items.length} منتج`,html:`<div dir="rtl"><h2>حجز جديد</h2>${table}<p>العميل هيبعت صورة التحويل على واتساب. راجعها قبل التأكيد.</p></div>`},'Mail error (owner):');
- send({from,to:email,subject:`تم استلام حجزك ${o.id}`,html:`<div dir="rtl"><h2>شكرًا يا ${esc(name)}</h2><p>استلمنا حجزك. كمّل الدفع معانا على واتساب وابعت صورة التحويل في الشات.</p>${table}</div>`},'Mail error (customer):');
+ send({from,to:E.OWNER_EMAIL||E.SMTP_USER,replyTo:email||undefined,subject:`حجز جديد ${o.id} – ${items.length} منتج`,html:`<div dir="rtl"><h2>حجز جديد</h2>${table}<p>الاسكرين شوت مرفق. راجع التحويل قبل التأكيد.</p></div>`,attachments:[{filename:'receipt'+path.extname(o.receipt),path:'receipts/'+o.receipt}]},'Mail error (owner):');
+ send({from,to:email,subject:`تم استلام حجزك ${o.id}`,html:`<div dir="rtl"><h2>شكرًا يا ${esc(name)}</h2><p>استلمنا حجزك والاسكرين شوت، وهنراجعه ونتواصل معاك لتأكيد الطلب.</p>${table}</div>`},'Mail error (customer):');
  r.json({ok:true,id:o.id});
 });
 
