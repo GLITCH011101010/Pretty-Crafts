@@ -226,3 +226,22 @@ addEventListener('resize',()=>navPlace());addEventListener('load',()=>navPlace()
  nv.addEventListener('click',()=>{hold=true;clearTimeout(tm)});
  nv.addEventListener('focusin',show);
  document.addEventListener('touchstart',e=>{if(!nv.contains(e.target)&&!tab.contains(e.target))hold=false},{passive:true})}
+
+/* ---------- استكمال الطلب: بيتحفظ على جهاز العميل لحد ما يأكده ---------- */
+(()=>{
+ const KEY='checkoutDraft',F=['name','phone','email','gov','addr','notes'];
+ const get=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return d&&Date.now()-d.at<7*864e5?d:null}catch{return null}};
+ const save=()=>{try{const d={at:Date.now(),pay};F.forEach(i=>d[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+ const drop=()=>{try{localStorage.removeItem(KEY)}catch{}const b=$('resume');if(b)b.remove()};
+ const resume=()=>{const d=get();if(!d||!getCart().length)return drop();F.forEach(i=>$(i).value=d[i]||'');setPay(d.pay||'instapay');if(!$('dlg').open)$('dlg').showModal();show(2)};
+ const button=()=>{if($('resume')||!get())return;const b=document.createElement('button');b.id='resume';b.type='button';b.textContent=L==='en'?'Complete your order':'كمّل طلبك';
+  b.style.cssText='position:fixed;bottom:16px;inset-inline-start:16px;z-index:50';b.onclick=resume;document.body.appendChild(b)};
+ const show0=show;
+ show=n=>{show0(n);if(n===2){save();button()}if(n===3)drop()};
+ const set0=setPay;
+ setPay=m=>{set0(m);if(get())save()};
+ let tries=0;
+ const wait=setInterval(()=>{
+  if($('dlg')&&CFG.brand&&P.length){clearInterval(wait);if(get()&&getCart().length){button();resume()}}
+  else if(++tries>50)clearInterval(wait)},200);
+})();
