@@ -6,8 +6,8 @@ try{ST={...DS,...JSON.parse(localStorage.getItem('settings')||'{}')}}catch{ST={.
 const L=ST.lang==='en'?'en':'ar',RT=L==='ar';
 /* ---------- translations ---------- */
 const TT={ar:{back_all:'← كل المنتجات',add:'أضف للعربة',added:'اتضاف للعربة',buy:'اشتري الآن',qty:'الكمية',rev:'آراء العملاء',norev:'مفيش آراء لسه على المنتج ده.',cm:'صور وفيديوهات من العميل',nf:'المنتج غير موجود.',home:'ارجع للمنتجات',noprod:'المنتجات هتظهر هنا قريبًا.',egp:'ج',view:'عرض التفاصيل',zoom:'اضغط للتكبير',
- cart:'عربة التسوق',emptycart:'العربة فاضية.',browse:'تصفح المنتجات',keep:'كمّل تسوق',cont:'متابعة الطلب',odet:'بيانات الطلب',pay:'الدفع',done:'تم الحجز',name:'الاسم بالكامل',phone:'رقم الموبايل',email:'الإيميل (اختياري)',gov:'المحافظة',addr:'العنوان بالتفصيل',notes:'ملاحظات أو تفاصيل التخصيص (اسم، لون، صورة…)',tonext:'التالي: الدفع',tocart:'رجوع للعربة',back:'رجوع',paychoose:'اختر طريقة الدفع وحوّل المبلغ',ip:'إنستاباي',vf:'فودافون كاش',payhint:'اختار طريقة الدفع ودوس تأكيد عشان تكمّل طلبك، وهيتم تحويلك لواتساب. بعد ما تتواصل معانا وتحوّل المبلغ، ابعت اسكرين شوت التحويل في نفس الشات.',wa:'كمّل على واتساب',confirm:'تأكيد وفتح واتساب',ship:'الشحن',total:'الإجمالي',dtitle:'تم استلام حجزك',onum:'رقم الحجز',dmsg:'كمّل الدفع معانا على واتساب وابعت اسكرين شوت التحويل في الشات.',track:'تابع طلبك',ok:'تمام',
- e_name:'اكتب الاسم بالكامل',e_phone:'رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم',e_mail:'اكتب إيميل صحيح',e_addr:'اكتب المحافظة والعنوان بالتفصيل',e_rc:'ارفع صورة إيصال التحويل',e_gen:'حصلت مشكلة',
+ cart:'عربة التسوق',emptycart:'العربة فاضية.',browse:'تصفح المنتجات',keep:'كمّل تسوق',cont:'متابعة الطلب',odet:'بيانات الطلب',pay:'الدفع',done:'تم الحجز',name:'الاسم بالكامل',phone:'رقم الموبايل',email:'الإيميل (اختياري)',gov:'المحافظة',addr:'العنوان بالتفصيل',notes:'ملاحظات أو تفاصيل التخصيص (اسم، لون، صورة…)',tonext:'التالي: الدفع',tocart:'رجوع للعربة',back:'رجوع',paychoose:'اختر طريقة الدفع وحوّل المبلغ',ip:'إنستاباي',vf:'فودافون كاش',payhint:'١. اختار طريقة الدفع. ٢. دوس على زرار واتساب وابعت طلبك وحوّل المبلغ. ٣. ارجع هنا وارفع الاسكرين شوت ودوس تأكيد. الطلب مش بيتأكد من غير الاسكرين.',rcpt:'اسكرين شوت التحويل',wa:'ابعت الطلب على واتساب',confirm:'تأكيد الطلب',ship:'الشحن',total:'الإجمالي',dtitle:'تم استلام حجزك',onum:'رقم الحجز',dmsg:'استلمنا الاسكرين شوت، وهنراجعه ونتواصل معاك.',track:'تابع طلبك',ok:'تمام',
+ e_name:'اكتب الاسم بالكامل',e_phone:'رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم',e_mail:'اكتب إيميل صحيح',e_addr:'اكتب المحافظة والعنوان بالتفصيل',e_rc:'ارفع الاسكرين شوت الأول',e_gen:'حصلت مشكلة',
  lg_title:'سجّل دخولك',lg_need:'سجّل دخولك عشان تكمّل الشراء وتتابع طلباتك.',lg_f:'المتابعة بحساب فيسبوك',lg_g:'المتابعة بحساب جوجل',lg_blocked:'الحساب ده موقوف، تواصل معانا على صفحة فيسبوك.',lg_none_g:'تسجيل الدخول بجوجل لسه مش متفعّل، ضيف GOOGLE_CLIENT_ID في ملف .env.',lg_none_f:'تسجيل الدخول بفيسبوك لسه مش متفعّل، ضيف FACEBOOK_APP_ID و FACEBOOK_APP_SECRET في ملف .env.',lg_dev:'دخول تجريبي (للتطوير فقط)',lg_err:'فشل تسجيل الدخول، جرّب تاني.',acct:'حسابي',logout:'تسجيل الخروج',signin:'دخول',
  st_title:'الإعدادات',st_lang:'اللغة',st_theme:'المظهر',th_auto:'تلقائي',th_light:'ساطع',th_dark:'داكن',st_size:'حجم الخط',sz_s:'صغير',sz_m:'متوسط',sz_l:'كبير',st_anim:'الحركات والتأثيرات',on:'تشغيل',off:'إيقاف',st_reset:'استرجاع الإعدادات الافتراضية',
  f_follow:'تابعنا على فيسبوك',f_sub:'شاهد أحدث أعمالنا، وتواصل معنا، وشاركنا رأيك.',f_btn:'افتح صفحتنا على فيسبوك',
@@ -17,8 +17,8 @@ const TT={ar:{back_all:'← كل المنتجات',add:'أضف للعربة',add
  fb_title:'Feedback',fb_sub:'آراء عملائنا، وصور وفيديوهات من شغلنا وهو في إيديهم.',fb_all:'الكل',fb_img:'صور',fb_vid:'فيديوهات',fb_none:'آراء العملاء هتظهر هنا قريبًا.',fb_files:'ملفات',fb_open:'افتح',
  fav_title:'المفضلة',fav_sub:'المنتجات اللي حطيت عليها قلب.',fav_none:'لسه مفيش منتجات في المفضلة. اضغط على القلب في أي منتج وهتلاقيه هنا.',fav_login:'سجّل دخولك عشان تحفظ منتجاتك المفضلة وتلاقيها هنا.'},
 en:{back_all:'← All products',add:'Add to cart',added:'Added to cart',buy:'Buy now',qty:'Quantity',rev:'Customer reviews',norev:'No reviews yet for this product.',cm:'Photos & videos from the customer',nf:'Product not found.',home:'Back to products',noprod:'Products will appear here soon.',egp:'EGP',view:'View details',zoom:'Click to zoom',
- cart:'Shopping cart',emptycart:'Your cart is empty.',browse:'Browse products',keep:'Keep shopping',cont:'Checkout',odet:'Order details',pay:'Payment',done:'Order placed',name:'Full name',phone:'Mobile number',email:'Email (optional)',gov:'Governorate',addr:'Full address',notes:'Notes or customization details (name, color, photo…)',tonext:'Next: payment',tocart:'Back to cart',back:'Back',paychoose:'Choose a payment method and transfer the amount',ip:'InstaPay',vf:'Vodafone Cash',payhint:'Choose a payment method and confirm to complete your order. You will be taken to WhatsApp. After you contact us and transfer the money, send a screenshot of the transfer in the same chat.',wa:'Continue on WhatsApp',confirm:'Confirm and open WhatsApp',ship:'Shipping',total:'Total',dtitle:'We received your order',onum:'Order number',dmsg:'Complete your payment with us on WhatsApp and send the transfer screenshot in the chat.',track:'Track your order',ok:'OK',
- e_name:'Enter your full name',e_phone:'Mobile must start with 01 and be 11 digits',e_mail:'Enter a valid email',e_addr:'Enter governorate and full address',e_rc:'Upload the transfer receipt',e_gen:'Something went wrong',
+ cart:'Shopping cart',emptycart:'Your cart is empty.',browse:'Browse products',keep:'Keep shopping',cont:'Checkout',odet:'Order details',pay:'Payment',done:'Order placed',name:'Full name',phone:'Mobile number',email:'Email (optional)',gov:'Governorate',addr:'Full address',notes:'Notes or customization details (name, color, photo…)',tonext:'Next: payment',tocart:'Back to cart',back:'Back',paychoose:'Choose a payment method and transfer the amount',ip:'InstaPay',vf:'Vodafone Cash',payhint:'1. Choose a payment method. 2. Open WhatsApp, send your order and transfer the money. 3. Come back, upload the screenshot and confirm. The order is not confirmed without it.',rcpt:'Transfer screenshot',wa:'Send order on WhatsApp',confirm:'Confirm order',ship:'Shipping',total:'Total',dtitle:'We received your order',onum:'Order number',dmsg:'We got your screenshot. We will review it and contact you.',track:'Track your order',ok:'OK',
+ e_name:'Enter your full name',e_phone:'Mobile must start with 01 and be 11 digits',e_mail:'Enter a valid email',e_addr:'Enter governorate and full address',e_rc:'Upload the screenshot first',e_gen:'Something went wrong',
  lg_title:'Sign in',lg_need:'Sign in to complete your purchase and track your orders.',lg_f:'Continue with Facebook',lg_g:'Continue with Google',lg_blocked:'This account is suspended. Please contact us on Facebook.',lg_none_g:'Google sign-in is not enabled yet. Add GOOGLE_CLIENT_ID to the .env file.',lg_none_f:'Facebook sign-in is not enabled yet. Add FACEBOOK_APP_ID and FACEBOOK_APP_SECRET to the .env file.',lg_dev:'Test login (development only)',lg_err:'Sign-in failed, please try again.',acct:'My account',logout:'Sign out',signin:'Sign in',
  st_title:'Settings',st_lang:'Language',st_theme:'Appearance',th_auto:'Auto',th_light:'Light',th_dark:'Dark',st_size:'Text size',sz_s:'Small',sz_m:'Medium',sz_l:'Large',st_anim:'Animations & effects',on:'On',off:'Off',st_reset:'Reset to defaults',
  f_follow:'Follow us on Facebook',f_sub:'See our latest work, get in touch, and share your thoughts.',f_btn:'Open our Facebook page',
@@ -71,9 +71,9 @@ document.body.insertAdjacentHTML('beforeend',`
   <div class="err" id="e1"></div><div class="row"><button class="ghost" onclick="show(0)">${t('tocart')}</button><button onclick="next()">${t('tonext')}</button></div></div>
  <div id="s2" hidden><div class="sum" id="sum2"></div><p><b>${t('payhint')}</b></p><label>${t('paychoose')}</label>
   <div class="pays"><div class="pay on" id="p-instapay" onclick="setPay('instapay')"><b>${t('ip')}</b><div class="num" id="n-ip"></div></div><div class="pay" id="p-vodafone" onclick="setPay('vodafone')"><b>${t('vf')}</b><div class="num" id="n-vf"></div></div></div>
-  <div class="err" id="e2"></div>
+  <p><a class="btn" target="_blank" rel="noopener" href="#" onclick="this.href=waUrl()">${t('wa')}</a></p><label>${t('rcpt')}</label><input type="file" id="rc" accept="image/*"><div class="err" id="e2"></div>
   <div class="row"><button class="ghost" onclick="show(1)">${t('back')}</button><button id="go" onclick="submitOrder()">${t('confirm')}</button></div></div>
- <div id="s3" hidden class="ok"><div class="okic">${ic('check',64)}</div><h3>${t('dtitle')}</h3><p>${t('onum')}: <b id="oid"></b><br>${t('dmsg')}</p><div class="row"><a class="btn" id="walink">${t('wa')}</a><a class="btn ghost" href="/profile.html">${t('track')}</a><button onclick="dlg.close()">${t('ok')}</button></div></div>
+ <div id="s3" hidden class="ok"><div class="okic">${ic('check',64)}</div><h3>${t('dtitle')}</h3><p>${t('onum')}: <b id="oid"></b><br>${t('dmsg')}</p><div class="row"><a class="btn ghost" href="/profile.html">${t('track')}</a><button onclick="dlg.close()">${t('ok')}</button></div></div>
 </div></dialog>
 <dialog id="ldlg"><div class="dh"><h2>${t('lg_title')}</h2><button class="x" onclick="ldlg.close()" aria-label="✕">✕</button></div><div class="db">
  <p style="margin-top:0">${t('lg_need')}</p>
@@ -143,18 +143,25 @@ function next(){let e='';
  else if(!$('gov').value.trim()||$('addr').value.trim().length<8)e=t('e_addr');
  $('e1').textContent=e;if(!e)show(2)}
 function setPay(m){pay=m;['instapay','vodafone'].forEach(k=>$('p-'+k).classList.toggle('on',k===m))}
+function waUrl(){
+ const en=L==='en',x=totals(),v=i=>$(i).value.trim(),A=(a,e)=>en?e:a,email=v('email');
+ const msg=[`🛍️ *${A('طلب جديد','New order')} - ${CFG.brand}*`,'',
+  `👤 *${A('بيانات العميل','Customer')}*`,`${A('الاسم','Name')}: ${v('name')}`,`${A('الموبايل','Mobile')}: ${v('phone')}`,...(email?[`${A('الإيميل','Email')}: ${email}`]:[]),'',
+  `📦 *${A('المنتجات','Items')}*`,...x.l.map(i=>`• ${i.p.name} × ${i.qty} = ${money(i.p.price*i.qty)}`),'',
+  `${A('الشحن','Shipping')}: ${money(x.ship)}`,`💰 *${A('الإجمالي','Total')}: ${money(x.total)}*`,`💳 ${A('الدفع','Payment')}: ${pay==='instapay'?t('ip'):t('vf')}`,'',
+  `📍 *${A('العنوان','Address')}*`,`${v('gov')} - ${v('addr')}`,...(v('notes')?['',`📝 ${A('ملاحظات','Notes')}: ${v('notes')}`]:[])].join('\n');
+ const num=String(CFG.whatsapp||'').replace(/\D/g,'').replace(/^0(?=1)/,'20');
+ return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`}
 async function submitOrder(){
+ if(!$('rc').files[0]){$('e2').textContent=t('e_rc');return}
   const f=new FormData();f.append('items',JSON.stringify(getCart()));f.append('lang',L);
  [['name','name'],['phone','phone'],['email','email'],['governorate','gov'],['address','addr'],['notes','notes']].forEach(([k,i])=>f.append(k,$(i).value));
- f.append('method',pay);
+ f.append('method',pay);f.append('receipt',$('rc').files[0]);
  $('go').disabled=true;$('e2').textContent='';
  try{const r=await fetch('/api/orders',{method:'POST',body:f}),d=await r.json().catch(()=>({}));
   if(r.status===401){USER=null;updAcct();openLogin(()=>{});throw new Error(t('lg_need'))}
   if(!r.ok)throw new Error(RT?(d.error||t('e_gen')):t('e_gen'));
-  $('oid').textContent=d.id;
-   const num=String(CFG.whatsapp||'').replace(/\D/g,'').replace(/^0(?=1)/,'20'),m=pay==='instapay'?t('ip'):t('vf');
-   const msg=(L==='en'?`Hello, my order number is ${d.id}. Name: ${$('name').value}. Payment: ${m}.`:`أهلًا، رقم حجزي ${d.id}. الاسم: ${$('name').value}. طريقة الدفع: ${m}.`);
-   const wa=`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;$('walink').href=wa;setCart([]);['name','phone','email','gov','addr','notes'].forEach(i=>$(i).value='');show(3);location.href=wa;
+  $('oid').textContent=d.id;setCart([]);['name','phone','email','gov','addr','notes','rc'].forEach(i=>$(i).value='');show(3);
  }catch(e){$('e2').textContent=e.message}
  $('go').disabled=false}
 /* ---------- favorites (قلوب) + best seller badge + shared product card ---------- */
